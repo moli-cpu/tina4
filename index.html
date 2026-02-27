@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>از مجتبی</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;300;400;700;900&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0a0a0a;
+    --white: #f0ece4;
+    --accent: #ff3b3b;
+    --accent2: #ff9900;
+    --dim: #2a2a2a;
+  }
+
+  html, body {
+    width: 100%; min-height: 100vh;
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Vazirmatn', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* Grain overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
+    opacity: 0.15;
+    pointer-events: none;
+    z-index: 9999;
+  }
+
+  .page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: clamp(2rem, 8vw, 6rem);
+    position: relative;
+  }
+
+  /* Big decorative line */
+  .deco-line {
+    position: fixed;
+    top: 0; right: clamp(2rem, 8vw, 6rem);
+    width: 1px;
+    height: 100vh;
+    background: linear-gradient(to bottom, transparent, var(--accent) 40%, var(--accent2) 70%, transparent);
+    opacity: 0.4;
+  }
+
+  .from-tag {
+    font-size: clamp(0.7rem, 2vw, 0.9rem);
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    color: var(--accent);
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.2s;
+    margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .from-tag::after {
+    content: '';
+    display: block;
+    width: clamp(30px, 6vw, 60px);
+    height: 1px;
+    background: var(--accent);
+    opacity: 0.6;
+  }
+
+  .to-name {
+    font-size: clamp(3.5rem, 15vw, 10rem);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    color: var(--white);
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 0.4s;
+    position: relative;
+    z-index: 2;
+  }
+
+  .to-name span {
+    display: block;
+    color: transparent;
+    -webkit-text-stroke: 2px var(--accent);
+    text-stroke: 2px var(--accent);
+  }
+
+  .divider {
+    width: clamp(60px, 15vw, 120px);
+    height: 3px;
+    background: linear-gradient(to left, var(--accent), var(--accent2));
+    margin: clamp(1.5rem, 4vw, 2.5rem) 0;
+    opacity: 0;
+    animation: expandLine 0.8s ease forwards 0.8s;
+    transform-origin: right;
+  }
+
+  .question {
+    font-size: clamp(1.3rem, 4.5vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.4;
+    max-width: 680px;
+    opacity: 0;
+    animation: fadeUp 0.7s ease forwards 1s;
+  }
+
+  .question em {
+    font-style: normal;
+    color: var(--accent2);
+    position: relative;
+    display: inline;
+  }
+
+  .question .highlight {
+    color: var(--accent);
+  }
+
+  .question-mark {
+    color: var(--accent);
+    font-size: 1.2em;
+  }
+
+  /* Floating shapes */
+  .shape {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.07;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .shape-1 {
+    width: 40vw; height: 40vw;
+    background: var(--accent);
+    top: -10%; left: -10%;
+    animation: drift 12s ease-in-out infinite alternate;
+  }
+  .shape-2 {
+    width: 30vw; height: 30vw;
+    background: var(--accent2);
+    bottom: -5%; right: 5%;
+    animation: drift 15s ease-in-out infinite alternate-reverse;
+  }
+
+  /* Bottom stamp */
+  .stamp {
+    margin-top: clamp(3rem, 8vw, 5rem);
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 1.4s;
+    font-size: clamp(0.65rem, 1.8vw, 0.8rem);
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    color: #555;
+    text-transform: uppercase;
+  }
+
+  /* Blink cursor */
+  .cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    background: var(--accent);
+    margin-right: 4px;
+    vertical-align: middle;
+    animation: blink 1s step-end infinite;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes expandLine {
+    from { opacity: 0; transform: scaleX(0); }
+    to   { opacity: 1; transform: scaleX(1); }
+  }
+
+  @keyframes drift {
+    from { transform: translate(0,0) scale(1); }
+    to   { transform: translate(3%,4%) scale(1.05); }
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  /* Mobile tweaks */
+  @media (max-width: 480px) {
+    .to-name span { -webkit-text-stroke: 1.5px var(--accent); }
+    .deco-line { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="shape shape-1"></div>
+<div class="shape shape-2"></div>
+<div class="deco-line"></div>
+
+<div class="page">
+  <div class="from-tag">از مجتبی &nbsp;→&nbsp; تینا</div>
+
+  <div class="to-name">
+    تینا<span>جان</span>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="question">
+    <span class="cursor"></span>
+    برنامه‌ی <em>کال فردا</em><br>
+    ساعت <span class="highlight">چنده</span><span class="question-mark"> ؟؟!</span>
+  </div>
+
+  <div class="stamp">— منتظرتم —</div>
+</div>
+
+</body>
+</html>
